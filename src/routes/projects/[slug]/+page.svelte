@@ -5,8 +5,9 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { _, locale } from 'svelte-i18n';
 	import type { Unsubscriber } from 'svelte/store';
+	import type { ProjectData } from './+page';
 
-	let { data } = $props();
+	let { data }: { data: ProjectData } = $props();
 
 	let subscriber: Unsubscriber | null = null;
 
@@ -30,21 +31,21 @@
 </svelte:head>
 
 <div class="flex w-full items-center justify-center px-8">
-	<div class="flex w-full max-w-[90rem] flex-col gap-24 pt-16 pb-32">
+	<div class="flex w-full max-w-[90rem] flex-col gap-56 pt-16 pb-32">
 		<article class="flex min-h-screen w-full justify-center">
 			<div
 				class="
                     prose
                     prose-neutral
                     prose-invert prose-code:!bg-neutral-800 prose-pre:!bg-neutral-800
-					prose-h1:font-normal prose-h2:font-normal
+					prose-h1:font-semibold prose-h2:font-normal
 					prose-h3:font-normal prose-h4:font-normal
 					prose-h5:font-normal prose-h6:font-normal
 					prose-p:font-light prose-p:text-neutral-100
 					w-full !max-w-[67.5rem]
                 "
 			>
-				<data.content ok={'fgf'} />
+				<data.content />
 			</div>
 		</article>
 		<ContactFooter />
