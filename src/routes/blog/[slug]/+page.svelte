@@ -1,27 +1,9 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import { goto } from '$app/navigation';
 	import ContactFooter from '$lib/components/ContactFooter.svelte';
-	import { onDestroy, onMount } from 'svelte';
 	import { _, locale } from 'svelte-i18n';
-	import type { Unsubscriber } from 'svelte/store';
 	import type { PostData } from './+page';
 
 	let { data }: { data: PostData } = $props();
-
-	let subscriber: Unsubscriber | null = null;
-
-	onMount(() => {
-		subscriber = locale.subscribe(async (value) => {
-			if (value === data.locale) return;
-
-			if (browser) await goto(`/blog/${data.slug}?locale=${value}`, { invalidateAll: true });
-		});
-	});
-
-	onDestroy(() => {
-		subscriber?.();
-	});
 </script>
 
 <svelte:head>

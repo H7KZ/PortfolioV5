@@ -4,19 +4,17 @@ import type { Post } from '$lib/types';
 
 export interface PostData {
 	slug: string;
-	locale: string;
 	meta: Post;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	content: any;
 }
 
-export const load: PageLoad = async ({ params, url }): Promise<PostData> => {
+export const load: PageLoad = async ({ params }): Promise<PostData> => {
 	try {
-		const post = await import(`../../../posts/${params.slug}/${url.searchParams.get('locale') ?? 'en'}.md`);
+		const post = await import(`../../../posts/${params.slug}.md`);
 
 		return {
 			slug: params.slug,
-			locale: url.searchParams.get('locale') ?? 'en',
 			meta: post.metadata,
 			content: post.default
 		};
