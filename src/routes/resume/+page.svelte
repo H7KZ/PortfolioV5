@@ -55,7 +55,7 @@
 					</p>
 				</div>
 				<a
-					href="/files/Jan_Kominek_Resume.pdf"
+					href="/files/Jan_Kominek_CV_08_2026.pdf"
 					download
 					class="flex w-fit items-center gap-2 rounded-full border border-neutral-700 px-5 py-2.5 text-sm transition-colors hover:border-neutral-400 hover:text-white"
 					onclick={() => trackEvent('file_download', { file_name: 'resume_pdf' })}
